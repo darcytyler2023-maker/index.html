@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The four phases of your cycle</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#fff;padding:12px;max-width:640px;margin:0 auto}
+.pb{border:0.5px solid #d0cfc8;border-radius:12px;overflow:hidden;margin-bottom:10px}
+.ph{display:flex;align-items:center;gap:10px;padding:13px 15px;cursor:pointer;user-select:none;background:#fff}
+.ph:hover{background:#fafaf8}
+.pd{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.pt{font-size:15px;font-weight:500;color:#1a1a1a;flex:1}
+.pdy{font-size:12px;color:#888}
+.cv{font-size:13px;color:#888;transition:transform 0.2s;display:inline-block;margin-left:4px}
+.cv.open{transform:rotate(180deg)}
+.bd{display:none;border-top:0.5px solid #d0cfc8}
+.bd.open{display:block}
+.cc{padding:14px 15px}
+.bt{font-size:13px;color:#444;line-height:1.6;margin-bottom:8px}
+.sl{font-size:10px;font-weight:600;letter-spacing:0.07em;color:#888;text-transform:uppercase;margin:10px 0 5px}
+.hr{display:flex;align-items:center;gap:7px;margin-bottom:5px}
+.hn{font-size:12px;color:#333;min-width:94px}
+.hbw{flex:1;height:5px;background:#eee;border-radius:3px;overflow:hidden}
+.hb{height:100%;border-radius:3px}
+.ha{font-size:12px;min-width:28px;text-align:left}
+.pr{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.pill{font-size:11px;padding:3px 10px;border-radius:20px}
+.tc{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.mc{background:#f5f4f0;border-radius:8px;padding:8px 10px}
+.ml{font-size:10px;font-weight:600;color:#888;margin-bottom:4px}
+.mt{font-size:12px;color:#333;line-height:1.5}
+.mood{background:#f5f4f0;border-radius:8px;padding:9px 11px;font-size:12px;color:#555;line-height:1.6;margin-top:7px}
+.note{font-size:11px;color:#888;font-style:italic;margin-top:5px;line-height:1.5}
+.leg{display:flex;gap:5px;margin-bottom:14px;flex-wrap:wrap}
+.li{flex:1;min-width:80px;text-align:center;font-size:11px;color:#666;padding:6px 3px;border-radius:6px;border:0.5px solid #d0cfc8}
+.ldot{width:7px;height:7px;border-radius:50%;margin:0 auto 3px}
+.loop{display:flex;align-items:center;flex-wrap:wrap;gap:3px;padding:10px 14px;background:#f5f4f0;border-radius:8px;margin-top:10px}
+.ls{font-size:11px;color:#888;white-space:nowrap}
+.la{font-size:10px;color:#bbb}
+</style>
+</head>
+<body>
+
+<div class="leg">
+  <div class="li"><div class="ldot" style="background:#C94040"></div>Menstruation</div>
+  <div class="li"><div class="ldot" style="background:#5A4FC0"></div>Follicular</div>
+  <div class="li"><div class="ldot" style="background:#1A8C65"></div>Ovulation</div>
+  <div class="li"><div class="ldot" style="background:#A86510"></div>Luteal</div>
+</div>
+
+<!-- PHASE 1 -->
+<div class="pb">
+  <div class="ph" onclick="tog('p1')">
+    <div class="pd" style="background:#C94040"></div>
+    <span class="pt">Phase 1 — Menstruation</span>
+    <span class="pdy">Days 1–7</span>
+    <span class="cv" id="cv-p1">&#8964;</span>
+  </div>
+  <div class="bd" id="p1">
+    <div class="cc">
+      <p class="bt">Day 1 is the first day of actual bleeding — the official start of every cycle. When a provider asks for your "last period," they mean this day. The endometrium (uterine lining) built up over the previous cycle sheds because no fertilized egg implanted.</p>
+      <p class="bt">Prostaglandins — compounds released from cells in the lining — trigger the uterine muscle to contract and expel the tissue. Those contractions are cramps. Heavier prostaglandin release = more intense cramping.</p>
+      <p class="note">Even while you're bleeding, FSH is already rising. The next cycle starts before this one ends.</p>
+      <div class="sl">Hormones</div>
+      <div class="hr"><span class="hn">Estrogen</span><div class="hbw"><div class="hb" style="width:12%;background:#C94040"></div></div><span class="ha" style="color:#C94040">↓ low</span></div>
+      <div class="hr"><span class="hn">Progesterone</span><div class="hbw"><div class="hb" style="width:8%;background:#C94040"></div></div><span class="ha" style="color:#C94040">↓ low</span></div>
+      <div class="hr"><span class="hn">FSH</span><div class="hbw"><div class="hb" style="width:32%;background:#5A4FC0"></div></div><span class="ha" style="color:#1A8C65">↑ rising</span></div>
+      <div class="sl">Mood & energy</div>
+      <div class="mood">Low estrogen and progesterone suppress serotonin — expect fatigue, irritability, and emotional sensitivity. Brief but real. Estrogen starts climbing within days.</div>
+      <div class="pr">
+        <span class="pill" style="background:#FDECEA;color:#8B1A1A">Fatigue</span>
+        <span class="pill" style="background:#FDECEA;color:#8B1A1A">Cramps</span>
+        <span class="pill" style="background:#FDECEA;color:#8B1A1A">Irritability</span>
+        <span class="pill" style="background:#FDECEA;color:#8B1A1A">Low energy</span>
+        <span class="pill" style="background:#FDECEA;color:#8B1A1A">Headaches possible</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PHASE 2 -->
+<div class="pb">
+  <div class="ph" onclick="tog('p2')">
+    <div class="pd" style="background:#5A4FC0"></div>
+    <span class="pt">Phase 2 — Follicular</span>
+    <span class="pdy">Days 1–13</span>
+    <span class="cv" id="cv-p2">&#8964;</span>
+  </div>
+  <div class="bd" id="p2">
+    <div class="cc">
+      <p class="bt">This phase overlaps with menstruation and continues after bleeding stops. FSH signals both ovaries to develop follicles — fluid-filled sacs each containing one immature egg. Several compete, but one becomes dominant. It grows larger, develops more FSH receptors, and produces estrogen — which suppresses the others. This is why typically only one egg is released.</p>
+      <p class="bt">Dr. Lucky Sekhon's analogy: your ovaries go into the pantry (your total egg reserve) and move a handful into the kitchen cabinet (this month's pool). One gets selected from the cabinet.</p>
+      <p class="bt">Rising estrogen thickens the endometrium, layering fresh tissue for potential implantation.</p>
+      <div class="sl">Hormones</div>
+      <div class="hr"><span class="hn">FSH</span><div class="hbw"><div class="hb" style="width:55%;background:#5A4FC0"></div></div><span class="ha" style="color:#1A8C65">↑</span></div>
+      <div class="hr"><span class="hn">Estrogen</span><div class="hbw"><div class="hb" style="width:60%;background:#5A4FC0"></div></div><span class="ha" style="color:#1A8C65">↑ rising</span></div>
+      <div class="sl">Mood & energy</div>
+      <div class="mood">Rising estrogen lifts mood, sharpens focus, and boosts social energy. Typically the highest-energy phase of the cycle — estrogen has a stimulating, activating effect on the brain.</div>
+      <div class="pr">
+        <span class="pill" style="background:#EEEDFE;color:#26215C">High energy</span>
+        <span class="pill" style="background:#EEEDFE;color:#26215C">Mental clarity</span>
+        <span class="pill" style="background:#EEEDFE;color:#26215C">Motivated</span>
+        <span class="pill" style="background:#EEEDFE;color:#26215C">Social</span>
+        <span class="pill" style="background:#EEEDFE;color:#26215C">Skin clearer</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PHASE 3 -->
+<div class="pb">
+  <div class="ph" onclick="tog('p3')">
+    <div class="pd" style="background:#1A8C65"></div>
+    <span class="pt">Phase 3 — Ovulation</span>
+    <span class="pdy">~Day 14</span>
+    <span class="cv" id="cv-p3">&#8964;</span>
+  </div>
+  <div class="bd" id="p3">
+    <div class="cc">
+      <p class="bt">When estrogen from the dominant follicle peaks, the pituitary releases a sharp surge of LH (luteinizing hormone). This causes the follicle wall to weaken and rupture — releasing the mature egg. Finger-like projections at the end of the fallopian tube called fimbriae sweep the egg in and propel it toward the uterus.</p>
+      <p class="bt">The egg is viable for only 12–24 hours. Because sperm survive up to 5 days in the reproductive tract, the fertile window opens several days before ovulation. Ovulation predictor kits detect the LH surge 24–36 hours before the egg drops.</p>
+      <p class="note">Which ovary releases the egg is random — the right ovary does it slightly more often (52–55%), but there is no monthly alternation.</p>
+      <div class="sl">Hormones</div>
+      <div class="hr"><span class="hn">LH</span><div class="hbw"><div class="hb" style="width:97%;background:#1A8C65"></div></div><span class="ha" style="color:#1A8C65">surge</span></div>
+      <div class="hr"><span class="hn">Estrogen</span><div class="hbw"><div class="hb" style="width:90%;background:#1A8C65"></div></div><span class="ha" style="color:#1A8C65">peak</span></div>
+      <div class="hr"><span class="hn">Testosterone</span><div class="hbw"><div class="hb" style="width:52%;background:#A86510"></div></div><span class="ha" style="color:#1A8C65">↑</span></div>
+      <div class="sl">Mood & energy</div>
+      <div class="mood">Peak mood for most people. The estrogen and testosterone surge drives confidence, higher libido, and social energy. Some people feel mild one-sided pelvic pain (mittelschmerz) as the follicle ruptures — a useful sign you're ovulating.</div>
+      <div class="pr">
+        <span class="pill" style="background:#DFF5ED;color:#04342C">Peak energy</span>
+        <span class="pill" style="background:#DFF5ED;color:#04342C">Confidence</span>
+        <span class="pill" style="background:#DFF5ED;color:#04342C">Higher libido</span>
+        <span class="pill" style="background:#DFF5ED;color:#04342C">Outgoing</span>
+        <span class="pill" style="background:#DFF5ED;color:#04342C">Mittelschmerz possible</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PHASE 4 -->
+<div class="pb">
+  <div class="ph" onclick="tog('p4')">
+    <div class="pd" style="background:#A86510"></div>
+    <span class="pt">Phase 4 — Luteal</span>
+    <span class="pdy">Days 15–28</span>
+    <span class="cv" id="cv-p4">&#8964;</span>
+  </div>
+  <div class="bd" id="p4">
+    <div class="cc">
+      <p class="bt">After releasing the egg, the ruptured follicle transforms into the corpus luteum (Latin: "yellow body") — a temporary endocrine gland. It produces progesterone and some estrogen, which maintain the thick endometrium and make it receptive to implantation.</p>
+      <div class="tc">
+        <div class="mc">
+          <div class="ml">If fertilized</div>
+          <div class="mt">Egg implants and produces hCG — what pregnancy tests detect. hCG keeps the corpus luteum active and producing progesterone.</div>
+        </div>
+        <div class="mc">
+          <div class="ml">If not fertilized</div>
+          <div class="mt">Corpus luteum breaks down after 10–14 days. Hormone levels drop sharply, the lining sheds. Back to Day 1.</div>
+        </div>
+      </div>
+      <div class="sl">Hormones</div>
+      <div class="hr"><span class="hn">Progesterone</span><div class="hbw"><div class="hb" style="width:88%;background:#A86510"></div></div><span class="ha" style="color:#1A8C65">↑ peaks</span></div>
+      <div class="hr"><span class="hn">Estrogen</span><div class="hbw"><div class="hb" style="width:45%;background:#A86510"></div></div><span class="ha" style="color:#C94040">↓ end</span></div>
+      <div class="hr"><span class="hn">LH / FSH</span><div class="hbw"><div class="hb" style="width:10%;background:#888"></div></div><span class="ha" style="color:#888">↓ low</span></div>
+      <div class="sl">Mood & energy</div>
+      <div class="mood">Progesterone is sedating, warming, and slowing — the main driver of PMS. As it and estrogen drop in the final days before your period, serotonin dips too. Intensity varies widely — some people barely notice this phase; others find it significantly disruptive.</div>
+      <div class="pr">
+        <span class="pill" style="background:#FEF0DC;color:#412402">Bloating</span>
+        <span class="pill" style="background:#FEF0DC;color:#412402">Breast tenderness</span>
+        <span class="pill" style="background:#FEF0DC;color:#412402">Fatigue</span>
+        <span class="pill" style="background:#FEF0DC;color:#412402">Mood dips</span>
+        <span class="pill" style="background:#FEF0DC;color:#412402">Sleep disruption</span>
+        <span class="pill" style="background:#FEF0DC;color:#412402">Food cravings</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="loop">
+  <span style="font-size:10px;font-weight:600;color:#888;margin-right:4px">The loop:</span>
+  <span class="ls"><span style="color:#C94040">●</span> Bleed</span><span class="la"> › </span>
+  <span class="ls">FSH rises</span><span class="la"> › </span>
+  <span class="ls">Follicles develop</span><span class="la"> › </span>
+  <span class="ls">Estrogen peaks</span><span class="la"> › </span>
+  <span class="ls"><span style="color:#1A8C65">●</span> LH surge</span><span class="la"> › </span>
+  <span class="ls">Egg releases</span><span class="la"> › </span>
+  <span class="ls">Corpus luteum</span><span class="la"> › </span>
+  <span class="ls">Progesterone peaks</span><span class="la"> › </span>
+  <span class="ls">Both drop</span><span class="la"> › </span>
+  <span class="ls"><span style="color:#C94040">●</span> Day 1</span>
+</div>
+
+<script>
+function tog(id){
+  var b=document.getElementById(id);
+  var c=document.getElementById('cv-'+id);
+  var o=b.classList.contains('open');
+  b.classList.toggle('open',!o);
+  c.classList.toggle('open',!o);
+}
+</script>
+</body>
+</html>
